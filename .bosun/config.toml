@@ -1,0 +1,10 @@
+setup_script = """#!/usr/bin/env bash
+set -euo pipefail
+python -m pip install -r gpt_migrate/requirements.txt
+python -m pip install 'langchain<0.1' 'openai<1'
+[ -e prompts ] || ln -s gpt_migrate/prompts prompts
+[ -e memory ] || ln -s gpt_migrate/memory memory
+"""
+
+[env]
+OPENAI_API_KEY = "test"
